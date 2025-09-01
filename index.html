@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Alert Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
+    h1 { margin-bottom: 1rem; }
+    .btns { display: grid; gap: 0.75rem; max-width: 420px; }
+    button { padding: 0.6rem 1rem; border: 1px solid #ccc; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #f6f6f6; }
+    .log { margin-top: 1.25rem; padding: 1rem; border: 1px dashed #bbb; border-radius: 8px; min-height: 2.5rem; white-space: pre-wrap; }
+    code { background: #f4f4f4; padding: 0.1rem 0.3rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>JavaScript Alert Playground</h1>
+
+  <div class="btns">
+    <button id="alert">Show Alert</button>
+    <button id="confirm">Show Confirm</button>
+    <button id="prompt">Show Prompt</button>
+    <button id="double-prompt">Show Double Prompt</button>
+  </div>
+
+  <div class="log" id="log">Logs will appear here…</div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const log = (msg) => { $("log").textContent = msg; };
+
+    // Simple alert
+    $("alert").addEventListener("click", () => {
+      alert("Hello from a simple alert!");
+      log("Alert shown and accepted.");
+    });
+
+    // Confirm
+    $("confirm").addEventListener("click", () => {
+      const result = confirm("Do you want to continue?");
+      log("Confirm result: " + result);
+    });
+
+    // Prompt
+    $("prompt").addEventListener("click", () => {
+      const name = prompt("What is your name?", "Selenium User");
+      log("Prompt value: " + (name === null ? "User pressed Cancel" : JSON.stringify(name)));
+    });
+
+    // Double Prompt (two prompts back-to-back)
+    $("double-prompt").addEventListener("click", () => {
+      const first = prompt("First value:", "HHHI");
+      if (first === null) {
+        log("First prompt cancelled.");
+        return;
+      }
+      const second = prompt("Second value:", "Hello");
+      if (second === null) {
+        log("Second prompt cancelled. First was: " + JSON.stringify(first));
+        return;
+      }
+      log("Double prompt values:\n- First: " + JSON.stringify(first) + "\n- Second: " + JSON.stringify(second));
+    });
+  </script>
+</body>
+</html>
